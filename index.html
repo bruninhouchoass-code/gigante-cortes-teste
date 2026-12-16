@@ -1530,13 +1530,15 @@
 
     on("[data-openday]",function(){
       var opening=this.getAttribute("data-openday")==="1";
-      if(!confirm(opening?("Abrir "+fmtDate(panelDate)+"?\n\nOs horários que já passaram ficam Encerrado e os próximos ficam livres pros clientes marcarem."):("Fechar "+fmtDate(panelDate)+" de novo?"))) return;
+      confirmarNaPagina(opening?("Abrir "+fmtDate(panelDate)+"? Os horários que já passaram ficam Encerrado e os próximos ficam livres pros clientes marcarem."):("Fechar "+fmtDate(panelDate)+" de novo?"),
+        opening?"Sim, abrir":"Sim, fechar","Voltar","primary",function(){
       panelAction(function(fresh){
         fresh.openDays=fresh.openDays||[];
         if(opening){ if(fresh.openDays.indexOf(panelDate)<0) fresh.openDays.push(panelDate); }
         else fresh.openDays=fresh.openDays.filter(function(x){return x!==panelDate;});
         return null;
       }, opening?"Dia aberto 🔓 Horários que já passaram ficam Encerrado.":"Dia fechado de novo 🔒");
+      });
     });
     on("[data-waitremove]",function(){
       var w=wl[parseInt(this.getAttribute("data-waitremove"),10)];
@@ -1930,7 +1932,7 @@
 <script>
 /* atualizacao automatica: se o site tiver versao nova, recarrega sozinho 1 vez */
 (function(){
-  var MINHA_VERSAO="1797390385";
+  var MINHA_VERSAO="1797390558";
   try{
     if(sessionStorage.getItem("gc-reloaded")===MINHA_VERSAO) return;
     fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
