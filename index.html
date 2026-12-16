@@ -296,6 +296,9 @@
   .modal button.primary{background:var(--gold,#c9a227);color:#111;border-color:var(--gold,#c9a227)}
   .modal button.danger{background:#b91c1c;color:#fff;border-color:#b91c1c}
   .modal button:disabled{opacity:.5}
+
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input,textarea,select{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -320,6 +323,7 @@
         <div class="banner show info">⚠️ Recado do barbeiro: no fim de ano, quem faltar sem avisar paga uma taxa de 50% do valor do serviço.</div>
         <div class="banner show info" id="countdownBanner" style="display:none"></div>
         <div class="banner show info" id="natalBanner" style="display:none"></div>
+        <button type="button" class="banner show info" id="nextSlotBanner" style="display:none;width:100%;cursor:pointer;font:inherit"></button>
   </header>
 
   <main class="grid">
@@ -345,7 +349,7 @@
             <li><b>17/12</b> — fechado</li>
             <li><b>20/12</b> — das 06:00 até meia-noite</li>
             <li><b>21/12</b> — fechado</li>
-            <li><b>22/12</b> — das 06:00 até meia-noite, só químicas (Nevou e Luzes)</li>
+            <li><b>22/12</b> — das 06:00 até meia-noite, só químicas (Nevou e Luzes), de hora em hora</li>
             <li><b>23/12</b> — das 06:00 até meia-noite</li>
             <li><b>24/12</b> — véspera de Natal, das 07:30 às 18:30</li>
             <li><b>25/12</b> — fechado (Natal)</li>
@@ -549,7 +553,7 @@
     {name:"Luzes", price:90, note:"Corte incluso", chem:true}
   ];
 
-  var DB = {bookings:[], reserved:[], waitlist:[], reviews:[], version:1};
+  var DB = {bookings:[], reserved:[], waitlist:[], reviews:[], openDays:[], version:1};
   var loaded = false, busy = false;
   var selectedServices = [], selectedTime = null, selectedPayment = null; // pode marcar mais de um serviço (ex.: corte + barba)
   function svcName(){ return selectedServices.map(function(i){return SERVICES[i].name;}).join(" + "); }
@@ -576,7 +580,7 @@
   function isDecDay(ds,d){ return yearNum(ds)===2026 && monthNum(ds)===12 && dayNum(ds)===d; }
   // dias fechados além do domingo (o barbeiro avisou que não abre)
   var CLOSED_DAYS={"2026-12-17":true,"2026-12-21":true,"2026-12-25":true,"2027-01-01":true};
-  function isClosed(ds){ if(ds==="2026-12-27") return false; return weekday(ds)===0 || !!CLOSED_DAYS[ds]; }
+  function isClosed(ds){ if(DB.openDays && DB.openDays.indexOf(ds)>=0) return false; if(ds==="2026-12-27") return false; return weekday(ds)===0 || !!CLOSED_DAYS[ds]; }
   // dia que já passou não tem mais horário (nem no calendário, nem no painel);
   // a agenda começa em 11/12/2026
   function todayStr(){ var n=new Date(); return dateStr(n.getFullYear(),n.getMonth()+1,n.getDate()); }
@@ -621,6 +625,7 @@
     var d = dayNum(ds);
     if(isPastDay(ds)) return []; // dia que já passou não tem mais horário
     if(isClosed(ds)) return []; // domingo e dias fechados
+    if(isDecDay(ds,22)) return ["06:00","07:00","08:00","09:00","10:00","11:00","ALMOCO","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00","00:00"];
     if(isDecDay(ds,23) || isDecDay(ds,30)) return ["06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","ALMOCO","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","00:00"];
     if(isDecDay(ds,24) || isDecDay(ds,31)) return ["07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","ALMOCO","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30"];
     if(ds>="2026-12-20" && ds<="2026-12-31" && !isDecDay(ds,24) && !isDecDay(ds,25)) return ["06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","ALMOCO","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","00:00"];
@@ -747,6 +752,7 @@
       reserved: Array.isArray(data.reserved)?data.reserved:[],
       waitlist: Array.isArray(data.waitlist)?data.waitlist:[],
       reviews: Array.isArray(data.reviews)?data.reviews:[],
+      openDays: Array.isArray(data.openDays)?data.openDays:[],
       version: typeof data.version==="number"?data.version:1
     };
   }
@@ -768,10 +774,10 @@
       .then(normalize);
   }
   function saveDB(db){
-    var payload={bookings:[],reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],version:(db.version||1)+1,compact:packBookings(db.bookings)};
+    var payload={bookings:[],reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],version:(db.version||1)+1,compact:packBookings(db.bookings)};
     return fetchTimeout(API,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},60000)
       .then(function(r){ if(!r.ok) throw new Error("PUT "+r.status);
-        return {bookings:db.bookings,reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],version:payload.version}; });
+        return {bookings:db.bookings,reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],version:payload.version}; });
   }
   // lê fresco, aplica a mudança, salva a lista completa
   // (tempo maior aqui: o banco gratuito às vezes demora dezenas de segundos e
@@ -825,7 +831,7 @@
         var pos=selectedServices.indexOf(idx);
         if(pos>=0) selectedServices.splice(pos,1); else selectedServices.push(idx);
         selectedServices.sort(function(a,b){return a-b;});
-        renderServices(); renderSummary();
+        renderServices(); renderSummary(); renderNextSlot();
       });
     }
   }
@@ -894,7 +900,7 @@
     else if(selectedDate==="2026-12-27") sub="Domingo aberto no fim de ano! Toca num horário livre para marcar.";
     else if(wd===0) sub="Domingo a barbearia fecha. Escolhe outro dia no calendário.";
     else if(isClosed(selectedDate) || isDayBlocked(selectedDate)) sub="Nesse dia a barbearia não abre. Escolhe outro dia no calendário.";
-    else if(isDecDay(selectedDate,22)) sub="Dia só para químicas: Nevou e Luzes. Toca num horário livre para marcar.";
+    else if(isDecDay(selectedDate,22)) sub="Dia só para químicas: Nevou e Luzes, de 1 em 1 hora. Toca num horário livre para marcar.";
     else if(isDecDay(selectedDate,23)) sub="Horário estendido até meia-noite. Toca num horário livre para marcar.";
     else if(isDecDay(selectedDate,24)) sub="Véspera de Natal, horário especial. Toca num horário livre para marcar.";
     else sub="Toca num horário livre para marcar. Os marcados aparecem como Reservado.";
@@ -1351,11 +1357,16 @@
 
     // bloquear horários: botão do dia inteiro + tocar num horário
     var blockHtml="";
-    if(isPastDay(panelDate) || isClosed(panelDate)){
-      blockHtml='<p class="empty">'+(isPastDay(panelDate)?"Esse dia já passou.":"Nesse dia a barbearia já está fechada.")+'</p>';
+    if(isPastDay(panelDate)){
+      blockHtml='<p class="empty">Esse dia já passou.</p>';
+    }else if(isClosed(panelDate)){
+      blockHtml='<p class="empty">Nesse dia a barbearia está fechada.</p>'
+        +'<button type="button" class="big-btn" data-openday="1">🔓 Abrir esse dia</button>'
+        +'<p class="day-sub" style="margin-top:8px">Ao abrir, os horários que já passaram ficam como Encerrado e os próximos ficam livres pros clientes marcarem.</p>';
     }else{
       var dayBlocked=isDayBlocked(panelDate);
-      blockHtml='<button type="button" class="big-btn" data-blockday="'+(dayBlocked?"0":"1")+'">'
+      blockHtml=((DB.openDays&&DB.openDays.indexOf(panelDate)>=0)?'<button type="button" class="big-btn" data-openday="0">🔒 Fechar esse dia de novo</button><p class="day-sub" style="margin:8px 0">Esse dia foi aberto por ti no painel.</p>':"")
+        +'<button type="button" class="big-btn" data-blockday="'+(dayBlocked?"0":"1")+'">'
         +(dayBlocked?"✅ Liberar esse dia":"🚫 Bloquear esse dia")+"</button>"
         +'<p class="day-sub" style="margin:12px 0 8px">Ou toca num horário pra bloquear ou liberar só ele:</p>'
         +'<div class="times">'
@@ -1516,6 +1527,17 @@
         return null;
       }, blocking?"Dia bloqueado 🚫 Cliente já marcado continua marcado.":"Dia liberado ✓");
     });
+
+    on("[data-openday]",function(){
+      var opening=this.getAttribute("data-openday")==="1";
+      if(!confirm(opening?("Abrir "+fmtDate(panelDate)+"?\n\nOs horários que já passaram ficam Encerrado e os próximos ficam livres pros clientes marcarem."):("Fechar "+fmtDate(panelDate)+" de novo?"))) return;
+      panelAction(function(fresh){
+        fresh.openDays=fresh.openDays||[];
+        if(opening){ if(fresh.openDays.indexOf(panelDate)<0) fresh.openDays.push(panelDate); }
+        else fresh.openDays=fresh.openDays.filter(function(x){return x!==panelDate;});
+        return null;
+      }, opening?"Dia aberto 🔓 Horários que já passaram ficam Encerrado.":"Dia fechado de novo 🔒");
+    });
     on("[data-waitremove]",function(){
       var w=wl[parseInt(this.getAttribute("data-waitremove"),10)];
       if(!w) return;
@@ -1530,6 +1552,43 @@
 
   /* ---------- carregar / atualizar ---------- */
 
+
+  var nextSlotInfo=null;
+  function renderNextSlot(){
+    var el=$("nextSlotBanner"); if(!el) return;
+    if(!loaded){ el.style.display="none"; nextSlotInfo=null; return; }
+    var chemSel = selectedServices.length && selectedServices.every(function(i){return SERVICES[i].chem;});
+    var start=new Date(todayStr()+"T12:00:00");
+    nextSlotInfo=null;
+    for(var d=0; d<45 && !nextSlotInfo; d++){
+      var dt=new Date(start.getTime()+d*86400000);
+      var ds=dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
+      if(isClosed(ds) || isDayBlocked(ds)) continue;
+      if(isDecDay(ds,22) && !chemSel) continue;
+      var slots=slotsFor(ds);
+      for(var s=0;s<slots.length;s++){
+        var t=slots[s];
+        if(t==="ALMOCO") continue;
+        if(slotDateTime(ds,t).getTime()<=Date.now()) continue;
+        if(isTaken(ds,t) || isBlocked(ds,t)) continue;
+        nextSlotInfo={date:ds,time:t};
+        break;
+      }
+    }
+    el.style.display="";
+    if(!nextSlotInfo){
+      el.innerHTML="😔 Sem vagas no momento — toca aqui pra entrar na lista de espera";
+      return;
+    }
+    var when;
+    if(nextSlotInfo.date===todayStr()) when="hoje";
+    else {
+      var tom=new Date(start.getTime()+86400000);
+      var tomStr=tom.getFullYear()+"-"+pad(tom.getMonth()+1)+"-"+pad(tom.getDate());
+      when = nextSlotInfo.date===tomStr ? "amanhã" : DOW[weekday(nextSlotInfo.date)];
+    }
+    el.innerHTML="✂️ <b>Próxima vaga: "+when+", "+dm(nextSlotInfo.date)+", "+nextSlotInfo.time+"</b> — toca pra marcar";
+  }
   function renderCountdown(){
     var el=$("countdownBanner"); if(!el) return;
     var today=todayStr();
@@ -1609,7 +1668,7 @@
     }
   }
   function renderAll(){
-    renderServices(); renderCalendar(); renderTimes(); renderSummary(); renderMyBookings(); renderPanel(); renderCountdown(); renderNatal(); renderReviews(); if(unlocked) renderPanelReviews();
+    renderServices(); renderCalendar(); renderTimes(); renderSummary(); renderMyBookings(); renderPanel(); renderNextSlot(); renderCountdown(); renderNatal(); renderReviews(); if(unlocked) renderPanelReviews();
   }
   function load(showOk,attempt){
     attempt=attempt||1;
@@ -1656,6 +1715,19 @@
     });
   }
   $("bookForm").addEventListener("submit",submitBooking);
+
+  $("nextSlotBanner").addEventListener("click",function(){
+    if(nextSlotInfo){
+      selectedDate=nextSlotInfo.date; selectedTime=nextSlotInfo.time;
+      if(mode==="waitlist") setMode("booking");
+      renderCalendar(); renderTimes(); renderSummary();
+      $("formCard").scrollIntoView({behavior:"smooth",block:"center"});
+      toast("Dia e horário já escolhidos ✓ Agora põe teu nome e telefone.");
+    } else {
+      setMode("waitlist");
+      $("formCard").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  });
   $("waitBtn").addEventListener("click",function(){ startWaitlist(null); });
   $("cancelWaitBtn").addEventListener("click",function(){ setMode("booking"); formError(""); });
   $("againBtn").addEventListener("click",function(){
@@ -1858,7 +1930,7 @@
 <script>
 /* atualizacao automatica: se o site tiver versao nova, recarrega sozinho 1 vez */
 (function(){
-  var MINHA_VERSAO="1797387428";
+  var MINHA_VERSAO="1797390385";
   try{
     if(sessionStorage.getItem("gc-reloaded")===MINHA_VERSAO) return;
     fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
