@@ -340,26 +340,28 @@ html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}img{max-widt
   .banner{padding:8px 12px;margin:6px auto 0;font-size:14px;line-height:1.35}
   .chip{padding:7px 4px!important}
 
-  /* ===== PREVIA layout (site teste, Bruno avalia antes do oficial) ===== */
-  /* 1 servicos em lista limpa */
-  .services{grid-template-columns:1fr;gap:7px}
-  .service{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding:11px 14px;min-height:0;border-radius:12px}
-  .service .badge{margin:0;order:3}
-  .service .name{font-size:16px}
-  .service .note{width:100%;order:4;margin-top:1px}
-  .service .price{margin:0 0 0 auto;font-size:17px;white-space:nowrap}
-  /* 2 confirmar grudado embaixo */
-  #submitBtn{position:sticky;bottom:12px;z-index:40;box-shadow:0 10px 28px rgba(0,0,0,.65),0 0 0 2px rgba(227,170,46,.35)}
-  /* 3 calendario menor */
+  /* calendario menor + rodape com logo (Bruno aprovou no teste 18/12/2026; lista/confirmar grudado NAO) */
   .dow,.cal{gap:3px}
   .day{min-height:48px;padding:5px 1px 4px;border-radius:10px}
   .day .d{font-size:16px}
   .cal-head .month{font-size:19px}
-  /* 4 rodape bonito */
   footer{margin-top:28px;padding:20px 14px 26px;border-top:1px solid rgba(201,162,39,.35);text-align:center;line-height:1.7}
   footer .rodape-logo{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 8px;object-fit:cover}
   footer .rodape-nome{font-family:"Playfair Display",serif;font-weight:800;font-size:19px;color:var(--gold2)}
   footer a{color:var(--gold2);text-decoration:none;font-weight:700}
+
+  /* ===== PREVIA horarios (site teste): grade juntinha, livre vivo, reservado apagado, manha/tarde/noite ===== */
+  .times{gap:6px}
+  .slot{min-height:46px;padding:6px 2px 5px;border-radius:11px}
+  .slot .t{font-size:15.5px}
+  .slot .st{font-size:10.5px}
+  .slot.free{border-color:#3fae4e;background:linear-gradient(160deg,#173d18,#0e2a10);box-shadow:0 0 10px rgba(63,174,78,.35)}
+  .slot.free .st{color:#5ee06e;font-weight:800}
+  .slot.taken{opacity:.38;border-color:#33262a;background:#161214}
+  .slot.lunch{opacity:.3}
+  .slot.sel{border-color:var(--gold);background:var(--gold);color:#171205;box-shadow:0 0 14px rgba(227,170,46,.55)}
+  .periodo{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 0}
+  .periodo:before,.periodo:after{content:"";flex:1;border-top:1px solid rgba(201,162,39,.3)}
 </style>
 </head>
 <body>
@@ -1075,21 +1077,28 @@ html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}img{max-widt
     }
     $("waitBtn").style.display="";
     // horários vêm da tabela fixa do dia: nunca espera o banco para mostrar
+    var periodoAtual="";
     $("times").innerHTML = slotsFor(selectedDate).map(function(t){
+      var cab="";
+      if(t!=="ALMOCO"){
+        var hh=parseInt(t.split(":")[0],10);
+        var per=hh<12?"☀️ Manhã":(hh<18?"🌤️ Tarde":"🌙 Noite");
+        if(per!==periodoAtual){periodoAtual=per;cab='<div class="periodo">'+per+'</div>';}
+      }
       if(t==="ALMOCO"){
-        return '<button type="button" class="slot lunch" disabled><span class="t">—</span><span class="st">Almoço</span></button>';
+        return cab+'<button type="button" class="slot lunch" disabled><span class="t">—</span><span class="st">Almoço</span></button>';
       }
       var hasClient=DB.bookings.some(function(b){return b.date===selectedDate&&b.time===t&&b.status!=="cancelado";});
       if(hasClient){
-        return '<button type="button" class="slot taken" data-taken="'+t+'"><span class="t">'+t+'</span><span class="st">Reservado</span></button>';
+        return cab+'<button type="button" class="slot taken" data-taken="'+t+'"><span class="t">'+t+'</span><span class="st">Reservado</span></button>';
       }
       if(isBlocked(selectedDate,t)){
-        return '<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Indisponível</span></button>';
+        return cab+'<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Indisponível</span></button>';
       }
       if(selectedDate===todayStr() && slotDateTime(selectedDate,t).getTime()<=Date.now()){
-        return '<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Encerrado</span></button>';
+        return cab+'<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Encerrado</span></button>';
       }
-      return '<button type="button" class="slot free'+(selectedTime===t?" sel":"")+'" data-time="'+t+'" aria-pressed="'+(selectedTime===t)+'"><span class="t">'+t+'</span><span class="st">'+(selectedTime===t?"Escolhido":"Livre")+"</span></button>";
+      return cab+'<button type="button" class="slot free'+(selectedTime===t?" sel":"")+'" data-time="'+t+'" aria-pressed="'+(selectedTime===t)+'"><span class="t">'+t+'</span><span class="st">'+(selectedTime===t?"Escolhido":"Livre")+"</span></button>";
     }).join("");
 
     var free=$("times").querySelectorAll("[data-time]");
@@ -2288,7 +2297,7 @@ html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}img{max-widt
 <script>
 /* atualizacao automatica: se o site tiver versao nova, recarrega sozinho 1 vez */
 (function(){
-  var MINHA_VERSAO="1797628673";
+  var MINHA_VERSAO="1797629197";
   try{
     if(sessionStorage.getItem("gc-reloaded")===MINHA_VERSAO) return;
     fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
