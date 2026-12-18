@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Agenda Giigante Cortes</title>
@@ -57,9 +57,9 @@
   button.chip{appearance:none}
   .chip .copy{color:var(--gold);font-weight:700}
 
-  .banner{
-    display:none;margin:18px auto 0;max-width:760px;border-radius:12px;
-    padding:13px 16px;font-weight:600;text-align:center;line-height:1.4;
+  .banner{border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;line-height:1.45;margin:10px 0;box-shadow:0 4px 18px rgba(0,0,0,.35);
+    display:none;margin:8px auto 0;max-width:760px;border-radius:12px;
+    padding:10px 14px;font-weight:600;font-size:15px;text-align:center;line-height:1.4;
   }
   .banner.show{display:block}
   .banner.error{background:#3a1717;border:1px solid #7a2b2b;color:#ffb4b4}
@@ -236,8 +236,8 @@
   footer{text-align:center;color:var(--muted);padding:34px 0 6px;line-height:1.7;font-size:14.5px}
   footer a{color:var(--gold2);font-weight:700;text-decoration:none;padding:6px 2px}
   .toast{
-    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translateX(-50%) translateY(90px);background:var(--gold);color:#171205;font-weight:800;
+    position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));
+    transform:translateX(-50%) translateY(-90px);background:var(--gold);color:#171205;font-weight:800;
     border-radius:999px;padding:13px 22px;z-index:50;transition:transform .25s ease;max-width:92vw;text-align:center;
     box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;visibility:hidden;pointer-events:none;
   }
@@ -285,6 +285,8 @@
   .pisca i:nth-child(4n+2){background:radial-gradient(circle at 35% 35%,#fff3c4,#fc3 60%);box-shadow:0 0 12px 3px rgba(255,204,51,.75);animation-delay:.3s}
   .pisca i:nth-child(4n+3){background:radial-gradient(circle at 35% 35%,#d9ffd9,#3c5 60%);box-shadow:0 0 12px 3px rgba(51,204,85,.75);animation-delay:.6s}
   .pisca i:nth-child(4n+4){background:radial-gradient(circle at 35% 35%,#d9ecff,#39f 60%);box-shadow:0 0 12px 3px rgba(51,153,255,.75);animation-delay:.9s}
+  @keyframes pulsaVaga{0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(227,170,46,.45),inset 0 0 12px rgba(227,170,46,.15)}50%{transform:scale(1.025);box-shadow:0 0 30px rgba(245,201,92,.85),inset 0 0 20px rgba(245,201,92,.35)}}
+  @keyframes brilhoVaga{0%{background-position:200% 0}100%{background-position:-100% 0}}
   @keyframes pisca{from{opacity:.3;filter:brightness(.7)}to{opacity:1;filter:brightness(1.25)}}
 
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
@@ -299,6 +301,28 @@
 
   body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   input,textarea,select{-webkit-user-select:text;user-select:text}
+.panel-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.panel-nav a{padding:9px 13px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2,#e8c55a);text-decoration:none;font-size:14px;font-weight:600;background:rgba(201,162,39,.08)}
+.panel h3{margin-top:26px;padding-top:16px;border-top:1px solid rgba(201,162,39,.25);scroll-margin-top:16px}
+.panel h3.collapsible{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel h3 .arrow{color:var(--gold);font-size:18px;transition:transform .2s}
+.panel h3.closed-sec .arrow{transform:rotate(-90deg)}
+.sec-body.hidden-sec{display:none}
+html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}img{max-width:100%}
+
+  /* layout teste */
+  .contact-row{grid-template-columns:repeat(4,1fr)!important}
+  .chip{padding:10px 4px!important;gap:3px!important;border-radius:14px!important}
+  .chip svg{width:22px!important;height:22px!important}
+  .chip .lbl{font-size:13px}
+  .chip .sub{display:none}
+  .service .ico{font-size:22px;display:block;margin-bottom:4px}
+  .day.today{border-color:var(--gold);background:linear-gradient(160deg,#3a2c08,#171106);box-shadow:0 0 14px rgba(227,170,46,.5)}
+  .day.today .d{color:var(--gold2)}
+  .slot:not(:disabled){border-color:#2f6b3a;background:#12240f}
+  .slot:disabled{opacity:.45}
+  footer{border-top:1px solid #4a3d16;margin-top:28px;padding:20px 10px 30px;text-align:center;color:var(--muted);line-height:1.8}
+  footer b{color:var(--gold2);font-family:"Playfair Display",serif;font-size:19px}
 </style>
 </head>
 <body>
@@ -313,17 +337,19 @@
     <h1>GIIGANTE <span class="gold">CORTES</span></h1>
     <p class="slogan">Sua melhor versão começa aqui!</p>
     <div class="divisor" aria-hidden="true"><span class="losango"></span></div>
+        <button type="button" class="banner show" id="nextSlotBanner" style="display:none;width:100%;cursor:pointer;font:inherit;background:linear-gradient(110deg,#171106 25%,#4a3507 45%,#8a6414 50%,#4a3507 55%,#171106 75%);background-size:220% 100%;color:#f5c95c;text-shadow:0 1px 6px rgba(0,0,0,.8);font-size:19px;font-weight:900;border:2px solid #e3aa2e;border-radius:14px;animation:pulsaVaga 1.6s ease-in-out infinite,brilhoVaga 2.4s linear infinite"></button>
     <div class="contact-row">
       <a class="chip" href="https://wa.me/5512997442379" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 7.6c.3-.7 1.3-.7 1.6 0l.5 1.3c.1.4 0 .8-.3 1.1.6 1.2 1.6 2.2 2.8 2.8.3-.3.7-.4 1.1-.3l1.3.5c.7.3.7 1.3 0 1.6-3.9 1.8-9-3.3-7.2-7.2z" fill="#c9a227" stroke="none"/></svg><span class="lbl">WhatsApp</span><span class="sub">(12) 99744-2379</span></a>
       <a class="chip" href="https://www.instagram.com/giigantecortes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#c9a227" stroke="none"/></svg><span class="lbl">Instagram</span><span class="sub">@giigantecortes</span></a>
-      <button class="chip" type="button" id="pixBtn"><svg viewBox="0 0 24 24"><path d="M12 3l4.5 4.5L12 12 7.5 7.5zM7.5 12L12 16.5 16.5 12 21 16.5 16.5 21h-9L3 16.5z" transform="scale(.92) translate(1,0)"/></svg><span class="lbl">Pix</span><span class="sub">(12) 99744-2379 · <span class="copy" id="pixCopyLbl">Copiar</span></span></button>
-      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Rua+9+de+Julho%2C+24+-+Vila+C%C3%A9lia%2C+Piquete+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><span class="lbl">Como chegar</span><span class="sub">Rua 9 de Julho, 24 — Vila Célia</span></a>
+      <button class="chip" type="button" id="pixBtn"><img src="data:image/png;base64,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" alt="Pix" style="width:26px;height:26px"><span class="lbl">Pix</span><span class="sub">(12) 99744-2379 · <span class="copy" id="pixCopyLbl">Copiar</span></span></button>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Rua+9+de+Julho%2C+24+-+Vila+C%C3%A9lia%2C+Piquete+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg><span class="lbl">Como chegar</span><span class="sub">Rua 9 de Julho, nº 24 — Vila Célia, Piquete-SP</span></a>
     </div>
+    <button type="button" id="shareBtn" style="display:block;width:100%;max-width:760px;margin:8px auto 0;padding:9px 14px;border-radius:16px;border:2px solid #e3aa2e;background:linear-gradient(110deg,#171106,#2c1f06);color:#f5c95c;font:inherit;font-size:14px;font-weight:800;cursor:pointer">📤 Compartilhar a agenda com um amigo</button>
     <div class="banner" id="banner" role="alert"></div>
-        <div class="banner show info">⚠️ Recado do barbeiro: no fim de ano, quem faltar sem avisar paga uma taxa de 50% do valor do serviço.</div>
+        <div class="banner info" id="noticeBanner"></div>
+        <div class="banner show info" id="taxaBanner">⚠️ Recado do barbeiro: no fim de ano, quem faltar sem avisar paga uma taxa de 50% do valor do serviço.</div>
         <div class="banner show info" id="countdownBanner" style="display:none"></div>
         <div class="banner show info" id="natalBanner" style="display:none"></div>
-        <button type="button" class="banner show info" id="nextSlotBanner" style="display:none;width:100%;cursor:pointer;font:inherit"></button>
   </header>
 
   <main class="grid">
@@ -343,19 +369,21 @@
         </div>
         <div class="dow" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
         <div class="cal" id="calendar" style="margin-top:6px"></div>
-        <div class="cal-note" style="text-align:left">
+        <div class="cal-note" id="fimAnoBox" style="text-align:left">
           <b>Horários de fim de ano:</b>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.7">
-            <li><b>17/12</b> — fechado</li>
-            <li><b>20/12</b> — das 06:00 até meia-noite</li>
-            <li><b>21/12</b> — fechado</li>
-            <li><b>22/12</b> — das 06:00 até meia-noite, só químicas (Nevou e Luzes), de hora em hora</li>
-            <li><b>23/12</b> — das 06:00 até meia-noite</li>
-            <li><b>24/12</b> — véspera de Natal, das 07:30 às 18:30</li>
-            <li><b>25/12</b> — fechado (Natal)</li>
-            <li><b>26 a 30/12</b> — das 06:00 até meia-noite (domingo 27/12 aberto)</li>
-            <li><b>31/12</b> — véspera de Ano Novo, das 07:30 às 18:30</li>
-            <li><b>01/01</b> — fechado (feriado); resto de janeiro horário normal, 08:30 às 20:00, domingo fechado</li>
+            <li data-ate="2026-12-17"><b>17/12</b> — fechado</li>
+            <li data-ate="2026-12-20"><b>20/12</b> — das 06:00 até meia-noite</li>
+            <li data-ate="2026-12-21"><b>21/12</b> — fechado</li>
+            <li data-ate="2026-12-22"><b>22/12</b> — das 06:00 até meia-noite, só químicas (Nevou e Luzes), de hora em hora</li>
+            <li data-ate="2026-12-23"><b>23/12</b> — das 06:00 até meia-noite</li>
+            <li data-ate="2026-12-24"><b>24/12</b> — véspera de Natal, das 07:30 às 18:30</li>
+            <li data-ate="2026-12-25"><b>25/12</b> — fechado (Natal)</li>
+            <li data-ate="2026-12-27"><b>26 e 27/12</b> — das 06:00 até meia-noite (domingo 27/12 aberto)</li>
+            <li data-ate="2026-12-28"><b>28/12</b> — das 06:00 até meia-noite, só químicas (Nevou e Luzes), de hora em hora</li>
+            <li data-ate="2026-12-30"><b>29 e 30/12</b> — das 06:00 até meia-noite</li>
+            <li data-ate="2026-12-31"><b>31/12</b> — véspera de Ano Novo, das 07:30 às 18:30</li>
+            <li data-ate="2027-01-01"><b>01/01</b> — fechado (feriado); resto de janeiro horário normal, 08:30 às 20:00, domingo fechado</li>
           </ul>
         </div>
       </section>
@@ -446,7 +474,7 @@
       <p>Área só do barbeiro: ver os clientes do dia, confirmar, desmarcar, reservar horário e mandar lembrete.</p>
       <form id="lockForm">
         <label class="f" for="passInput" style="text-align:left">Senha</label>
-        <input type="password" id="passInput" autocomplete="current-password" placeholder="Digite a senha">
+        <div style="display:flex;gap:8px;align-items:stretch"><input type="password" id="passInput" autocomplete="current-password" placeholder="Digite a senha" style="flex:1"><button type="button" id="passEye" aria-label="Mostrar senha" style="width:46px;flex:0 0 46px;border-radius:12px;border:1px solid #6b5716;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/></svg></button></div>
         <div class="form-error" id="lockError" role="alert">Senha errada. Tenta de novo.</div>
         <button class="big-btn" type="submit">Entrar no painel</button>
       </form>
@@ -460,21 +488,22 @@
 
       <div class="next-client" id="nextClient"></div>
 
-      <h3>Resumo do dia</h3>
+      <h3 id="pendTitle" class="collapsible" data-sec="secPendBody">⏳ Aguardando confirmação <span class="arrow">▾</span></h3><div id="secPendBody" class="sec-body"><div id="panelPending"></div></div>
+      <h3 id="secResumo" class="collapsible closed-sec" data-sec="secResumoBody">📋 Resumo do dia <span class="arrow">▾</span></h3><div id="secResumoBody" class="sec-body hidden-sec">
       <div class="date-row">
         <select id="panelDate" aria-label="Dia do painel"></select>
         <button class="refresh" type="button" id="panelRefresh">↻ Atualizar</button>
       </div>
       <div class="stats" id="stats" style="margin-top:12px"></div>
-      <div class="stats" id="statsResumo" style="margin-top:12px"></div>
+      <div class="stats" id="statsResumo" style="margin-top:12px"></div></div>
 
-      <h3 id="pendTitle">⏳ Aguardando confirmação</h3>
-      <div id="panelPending"></div>
-      <h3 id="bookingsTitle">Agendamentos do dia</h3>
-      <div id="panelBookings"></div>
+      <h3 id="bookingsTitle" class="collapsible closed-sec" data-sec="secBookingsBody">💈 Agendamentos do dia <span class="arrow">▾</span></h3>
+      <div id="secBookingsBody" class="sec-body hidden-sec"><div id="panelBookings"></div></div>
 
-      <h3>Reservar horário manualmente</h3>
-      <p class="day-sub">Coloque o nome da pessoa aqui. Para os clientes continua aparecendo só “Reservado”, sem nome — o nome, o telefone e o serviço ficam só neste painel.</p>
+      <h3 id="secReservar" class="collapsible closed-sec" data-sec="secReservarBody">✏️ Reservar horário manualmente <span class="arrow">▾</span></h3>
+      <div id="secReservarBody" class="sec-body hidden-sec">
+      <p class="day-sub">Pra marcar alguém na mão: primeiro escolhe o dia aqui, depois o nome, o serviço e um horário livre. Para os clientes aparece só “Reservado”, sem nome.</p>
+      <div class="date-row" style="margin-bottom:12px"><select id="reserveDate" aria-label="Dia para reservar"></select></div>
       <div class="reserve-form">
         <div class="full">
           <label class="f" for="reserveName">Nome da pessoa</label>
@@ -507,23 +536,64 @@
       </div>
       <div id="panelReserved" style="margin-top:12px"></div>
 
-      <h3>Bloquear horários</h3>
-      <p class="day-sub">Não vai atender nesse dia ou num horário? Escolhe o dia aqui, bloqueia e o cliente não consegue marcar. Pra desfazer, toca em liberar.</p>
+      </div>
+      <h3 id="secBloquear" class="collapsible closed-sec" data-sec="secBloquearBody">🚫 Dias e horários <span class="arrow">▾</span></h3>
+      <div id="secBloquearBody" class="sec-body hidden-sec">
+      <p class="day-sub">Escolhe o dia aqui embaixo. Nesse dia tu pode: bloquear um horário só (toca nele), bloquear o dia todo, fechar o dia, abrir um dia que estava fechado e mudar que horas abre e fecha. Cliente não consegue marcar no que estiver bloqueado ou fechado.</p>
       <div class="date-row" style="margin-bottom:12px">
         <select id="blockDate" aria-label="Dia para bloquear"></select>
       </div>
       <div id="panelBlock"></div>
 
-      <h3>Lista de espera</h3>
+      </div>
+      <h3 id="secRecado" class="collapsible closed-sec" data-sec="secRecadoBody">📢 Recado pros clientes <span class="arrow">▾</span></h3>
+      <div id="secRecadoBody" class="sec-body hidden-sec">
+      <p class="day-sub"><b>1.</b> Escreve o recado do jeito que o cliente vai ler, por exemplo "Hoje só atendo até 18h".</p>
+      <div class="full">
+        <input id="noticeInput" maxlength="120" placeholder="Ex.: Hoje só atendo até 18h" style="width:100%;box-sizing:border-box;padding:16px;font-size:17px;border-radius:14px;border:1px solid #6b5716;background:#1c1a14;color:#fff">
+        <p class="day-sub" style="margin:10px 0 6px"><b>2.</b> Fica no site até quando?</p>
+        <div class="date-row" style="margin-bottom:10px"><select id="noticeUntil" aria-label="Recado fica até">
+          <option value="0">Só hoje</option><option value="1">Até amanhã</option><option value="7">A semana toda</option><option value="sempre">Pra sempre, até tu apagar quando quiser</option>
+        </select></div>
+        <div class="reserve-row" style="margin-top:8px">
+          <p class="day-sub" style="margin:10px 0 6px"><b>3.</b> Toca em Publicar e ele aparece no topo do site na hora:</p><button type="button" id="noticeBtn">📢 Publicar recado</button>
+          <button type="button" id="noticeEdit">✏️ Editar recado atual</button>
+          <button type="button" id="noticeDel">🗑️ Apagar recado</button>
+        </div>
+        <div id="noticeNow" style="margin-top:12px;padding:14px 16px;border:1px solid #6b5716;border-radius:14px;background:#1c1a14;line-height:1.5"></div>
+        <h3 style="margin-top:16px">Recados que aparecem no topo do site</h3>
+        <p class="day-sub" style="line-height:1.9">
+        📢 <b>Teu recado</b> — o que tu publicar aqui aparece no topo do site. Pra mudar, toca em Editar; pra tirar, em Apagar.<br>
+        ⚠️ <b>Aviso da taxa de 50%</b> — fica sempre no topo do site, não precisa mexer.<br>
+        🎄 <b>Contagem do Natal e Feliz Natal</b> — aparecem sozinhos no fim de ano e somem depois do Natal, não precisa mexer.
+        </p>
+      </div>
+
+      </div>
+      <h3 id="secPrecos" class="collapsible closed-sec" data-sec="secPrecosBody">💰 Preços dos serviços <span class="arrow">▾</span></h3>
+      <div id="secPrecosBody" class="sec-body hidden-sec">
+      <p class="day-sub"><b>1.</b> Toca no nome ou no preço do serviço e muda.<br><b>2.</b> Toca em <b>💾 Salvar serviços e preços</b> e o site já mostra do jeito novo.<br>Pra criar serviço novo, escreve o nome e o preço aqui embaixo e toca em <b>➕ Criar serviço</b>. Pra apagar um serviço, toca no 🗑️ dele. Quem já tinha marcado continua como estava.</p>
+      <div id="priceList"></div>
+      <p class="day-sub" style="margin-top:16px"><b>Criar serviço novo:</b></p>
+      <input id="newSvcName" placeholder="Nome do serviço novo. Ex.: Degradê" style="width:100%;padding:16px 14px;font-size:17px;border-radius:12px;border:1px solid #6b5716;background:#14120d;color:#fff;margin-bottom:10px">
+      <div class="reserve-row" style="align-items:center;flex-wrap:nowrap;gap:8px"><label style="flex:0 0 auto">R$ <input type="number" id="newSvcPrice" min="0" step="1" inputmode="numeric" placeholder="30" style="width:90px;padding:14px 10px;font-size:17px;border-radius:12px;border:1px solid #6b5716;background:#14120d;color:#fff;text-align:center"></label><button type="button" id="svcAdd" style="flex:1;min-width:0">➕ Criar serviço</button></div>
+      <button type="button" class="big-btn" id="priceSave" style="margin-top:10px">💾 Salvar serviços e preços</button>
+      </div>
+
+      <h3 id="secEspera" class="collapsible closed-sec" data-sec="secEsperaBody">🕐 Lista de espera <span class="arrow">▾</span></h3>
+      <div id="secEsperaBody" class="sec-body hidden-sec">
       <div id="panelWaitlist"></div>
 
-      <h3>Avaliações pra aprovar</h3>
+      </div>
+      <h3 id="secAval" class="collapsible closed-sec" data-sec="secAvalBody">⭐ Avaliações pra aprovar <span class="arrow">▾</span></h3>
+      <div id="secAvalBody" class="sec-body hidden-sec">
       <div id="panelReviews"></div>
-    </div>
+</div>
+          </div>
   </section>
 
   <footer>
-    Giigante Cortes · Sua melhor versão começa aqui!<br>
+    <b>GIIGANTE CORTES</b><br>Sua melhor versão começa aqui!<br>Rua 9 de Julho, nº 24 — Vila Célia, Piquete-SP<br>
     WhatsApp <a href="https://wa.me/5512997442379" target="_blank" rel="noopener">(12) 99744-2379</a> ·
     Pix (12) 99744-2379 ·
     <a href="https://www.instagram.com/giigantecortes/" target="_blank" rel="noopener">@giigantecortes</a>
@@ -537,14 +607,44 @@
   // banco Firebase (grátis, plano Spark) na conta Google do Bruno;
   // o endereço fica visível no código da página, igual ao banco anterior ficava
   var API = "https://gigante-cortes-default-rtdb.firebaseio.com/agenda-teste.json";
+  // contador de visitas do site (pedido do Bruno 17/12/2026): conta 1x por
+  // abertura no link dos clientes; no painel (?painel=1) só mostra o número
+  var VISITAS_API = "https://gigante-cortes-default-rtdb.firebaseio.com/visitas.json";
+  var VISITAS = {total:null, hoje:null};
+  function visitasHtml(){
+    if(VISITAS.total===null) return "";
+    return '<div class="stat" style="grid-column:1/-1;text-align:left"><div class="v" style="font-size:17px">👀 Visitas ao site: '+VISITAS.total+" no total · "+VISITAS.hoje+" hoje</div></div>";
+  }
+  function contarVisita(){
+    try{
+      var painel = new URLSearchParams(location.search).has("painel");
+      var jaContou = false;
+      try{ jaContou = sessionStorage.getItem("gc-visita")==="1"; }catch(e){}
+      fetch(VISITAS_API).then(function(r){ return r.json(); }).then(function(v){
+        v = v || {};
+        v.total = Number(v.total) || 0;
+        v.dias = v.dias || {};
+        var hoje = todayStr();
+        v.dias[hoje] = Number(v.dias[hoje]) || 0;
+        if(!painel && !jaContou){
+          v.total++; v.dias[hoje]++;
+          try{ sessionStorage.setItem("gc-visita","1"); }catch(e){}
+          fetch(VISITAS_API,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)}).catch(function(){});
+        }
+        VISITAS.total = v.total;
+        VISITAS.hoje = v.dias[hoje];
+        if(unlocked) renderPanel();
+      }).catch(function(){});
+    }catch(e){}
+  }
   var BARBER_WA = "5512997442379";
   var PANEL_HASH = "c6f9cb331752770ff615730bb21940628f355289185ecff3813281b93eb75acd";
 
   var SERVICES = [
     {name:"Corte Navalhado + Barba", price:50, note:"", chem:false, badge:"MAIS PEDIDO"},
-    {name:"Corte Navalhado e Sobrancelha", price:35, note:"", chem:false, badge:"MAIS PEDIDO"},
+    {name:"Corte Navalhado", price:35, note:"com sobrancelha", chem:false, badge:"MAIS PEDIDO"},
     {name:"Corte Navalhado", price:30, note:"sem sobrancelha", chem:false, badge:"MAIS PEDIDO"},
-    {name:"Corte simples (máquina inteira ou só na tesoura)", price:25, note:"", chem:false},
+    {name:"Corte simples", price:25, note:"máquina inteira ou só na tesoura", chem:false},
     {name:"Barba", price:20, note:"", chem:false},
     {name:"Sobrancelha", price:10, note:"", chem:false},
     {name:"Pezinho", price:10, note:"", chem:false},
@@ -553,11 +653,12 @@
     {name:"Luzes", price:90, note:"Corte incluso", chem:true}
   ];
 
-  var DB = {bookings:[], reserved:[], waitlist:[], reviews:[], openDays:[], version:1};
+  var DB = {bookings:[], reserved:[], waitlist:[], reviews:[], openDays:[], closedExtra:[], customHours:{}, notice:null, prices:{}, hideTaxa:false, services:null, version:1};
   var loaded = false, busy = false;
   var selectedServices = [], selectedTime = null, selectedPayment = null; // pode marcar mais de um serviço (ex.: corte + barba)
   function svcName(){ return selectedServices.map(function(i){return SERVICES[i].name;}).join(" + "); }
-  function svcPrice(){ return selectedServices.reduce(function(s,i){return s+SERVICES[i].price;},0); }
+  function priceOf(s){ var v=DB.prices&&DB.prices[s.name]; return (typeof v==="number"&&v>=0)?v:s.price; }
+  function svcPrice(){ return selectedServices.reduce(function(s,i){return s+priceOf(SERVICES[i]);},0); }
   var mode = "booking"; // booking | waitlist
   var unlocked = false;
   var rescheduleId = null;
@@ -580,7 +681,7 @@
   function isDecDay(ds,d){ return yearNum(ds)===2026 && monthNum(ds)===12 && dayNum(ds)===d; }
   // dias fechados além do domingo (o barbeiro avisou que não abre)
   var CLOSED_DAYS={"2026-12-17":true,"2026-12-21":true,"2026-12-25":true,"2027-01-01":true};
-  function isClosed(ds){ if(DB.openDays && DB.openDays.indexOf(ds)>=0) return false; if(ds==="2026-12-27") return false; return weekday(ds)===0 || !!CLOSED_DAYS[ds]; }
+  function isClosed(ds){ if(DB.closedExtra && DB.closedExtra.indexOf(ds)>=0) return true; if(DB.openDays && DB.openDays.indexOf(ds)>=0) return false; if(ds==="2026-12-27") return false; return weekday(ds)===0 || !!CLOSED_DAYS[ds]; }
   // dia que já passou não tem mais horário (nem no calendário, nem no painel);
   // a agenda começa em 11/12/2026
   function todayStr(){ var n=new Date(); return dateStr(n.getFullYear(),n.getMonth()+1,n.getDate()); }
@@ -625,7 +726,15 @@
     var d = dayNum(ds);
     if(isPastDay(ds)) return []; // dia que já passou não tem mais horário
     if(isClosed(ds)) return []; // domingo e dias fechados
-    if(isDecDay(ds,22)) return ["06:00","07:00","08:00","09:00","10:00","11:00","ALMOCO","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00","00:00"];
+    var ch=DB.customHours && DB.customHours[ds];
+    if(ch && ch.open && ch.close){
+      var o=ch.open.split(":"), c=ch.close.split(":");
+      var list=rangeSlots(+o[0],+o[1],+c[0],+c[1]);
+      var out=[];
+      for(var i=0;i<list.length;i++){ if(list[i]==="12:30"||list[i]==="13:00") continue; if(list[i]==="13:30" && list.indexOf("12:00")>=0) out.push("ALMOCO"); out.push(list[i]); }
+      return out;
+    }
+    if((isDecDay(ds,22)||isDecDay(ds,28))) return ["06:00","07:00","08:00","09:00","10:00","11:00","ALMOCO","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00","00:00"];
     if(isDecDay(ds,23) || isDecDay(ds,30)) return ["06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","ALMOCO","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","00:00"];
     if(isDecDay(ds,24) || isDecDay(ds,31)) return ["07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","ALMOCO","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30"];
     if(ds>="2026-12-20" && ds<="2026-12-31" && !isDecDay(ds,24) && !isDecDay(ds,25)) return ["06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","ALMOCO","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","00:00"];
@@ -753,6 +862,12 @@
       waitlist: Array.isArray(data.waitlist)?data.waitlist:[],
       reviews: Array.isArray(data.reviews)?data.reviews:[],
       openDays: Array.isArray(data.openDays)?data.openDays:[],
+      closedExtra: Array.isArray(data.closedExtra)?data.closedExtra:[],
+      customHours: (data.customHours&&typeof data.customHours==="object")?data.customHours:{},
+      notice: (data.notice&&typeof data.notice==="object")?data.notice:null,
+      prices: (data.prices&&typeof data.prices==="object")?data.prices:{},
+      hideTaxa: !!data.hideTaxa,
+      services: (Array.isArray(data.services)&&data.services.length)?data.services:null,
       version: typeof data.version==="number"?data.version:1
     };
   }
@@ -774,10 +889,10 @@
       .then(normalize);
   }
   function saveDB(db){
-    var payload={bookings:[],reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],version:(db.version||1)+1,compact:packBookings(db.bookings)};
+    var payload={bookings:[],reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],closedExtra:db.closedExtra||[],customHours:db.customHours||{},notice:db.notice||null,prices:db.prices||{},hideTaxa:!!db.hideTaxa,services:db.services||null,version:(db.version||1)+1,compact:packBookings(db.bookings)};
     return fetchTimeout(API,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},60000)
       .then(function(r){ if(!r.ok) throw new Error("PUT "+r.status);
-        return {bookings:db.bookings,reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],version:payload.version}; });
+        return {bookings:db.bookings,reserved:db.reserved,waitlist:db.waitlist,reviews:db.reviews||[],openDays:db.openDays||[],closedExtra:db.closedExtra||[],customHours:db.customHours||{},notice:db.notice||null,prices:db.prices||{},hideTaxa:!!db.hideTaxa,services:db.services||null,version:payload.version}; });
   }
   // lê fresco, aplica a mudança, salva a lista completa
   // (tempo maior aqui: o banco gratuito às vezes demora dezenas de segundos e
@@ -810,21 +925,22 @@
 
   /* ---------- render: serviços ---------- */
   function renderServices(){
-    var chemOnly = isDecDay(selectedDate,22);
+    var chemOnly = (isDecDay(selectedDate,22)||isDecDay(selectedDate,28));
     $("services").innerHTML = SERVICES.map(function(s,i){
       var off = chemOnly && !s.chem;
       var sel = selectedServices.indexOf(i)>=0;
       return '<button type="button" class="service'+(sel?" sel":"")+(off?" off":"")+'" data-svc="'+i+'" aria-pressed="'+sel+'">'
         +(s.badge?'<span class="badge">'+esc(s.badge)+'</span>':"")
+        +'<span class="ico">'+(s.chem?'🧪':(s.name.indexOf('Barba')>=0?'🧔':(s.name.indexOf('Sobrancelha')>=0?'👁️':'✂️')))+'</span>'
         +'<span class="name">'+(sel?"✓ ":"")+esc(s.name)+'</span>'
         +(s.note?'<span class="note">'+esc(s.note)+'</span>':"")
-        +'<span class="price">'+money(s.price)+'</span></button>';
+        +'<span class="price">'+money(priceOf(s))+'</span></button>';
     }).join("");
     var btns=$("services").querySelectorAll("[data-svc]");
     for(var i=0;i<btns.length;i++){
       btns[i].addEventListener("click",function(){
         var idx=parseInt(this.getAttribute("data-svc"),10);
-        if(isDecDay(selectedDate,22) && !SERVICES[idx].chem){
+        if((isDecDay(selectedDate,22)||isDecDay(selectedDate,28)) && !SERVICES[idx].chem){
           toast("Dia 22 é só para químicas: Nevou ou Luzes.");
           return;
         }
@@ -860,10 +976,11 @@
         if(allPassed){ cls+=" past"; sub="Encerrado"; }
         else if(free===0) sub='<span class="s full">Lotado</span>';
         else sub='<span class="s free">'+free+(free===1?" livre":" livres")+"</span>";
-        if(isDecDay(ds,22)) tag='<span class="tag">Quím.</span>';
+        if((isDecDay(ds,22)||isDecDay(ds,28))) tag='<span class="tag">Química</span>';
         if(isDecDay(ds,23)) tag='<span class="tag">00h</span>';
         if(isDecDay(ds,24)) tag='<span class="tag">Véspera</span>';
       }
+      if(ds===todayStr()) cls+=" today";
       if(ds===selectedDate) cls+=" sel";
       var subHtml = (sub.indexOf("<span")===0) ? sub : '<span class="s">'+sub+"</span>";
       html+='<button type="button" class="'+cls+'" data-day="'+ds+'" '+(isPast?"disabled":"")+' aria-pressed="'+(ds===selectedDate)+'">'
@@ -876,7 +993,7 @@
         selectedDate=this.getAttribute("data-day");
         selectedTime=null;
         if(mode==="waitlist") setMode("booking");
-        if(isDecDay(selectedDate,22) && selectedServices.some(function(i){return !SERVICES[i].chem;})){
+        if((isDecDay(selectedDate,22)||isDecDay(selectedDate,28)) && selectedServices.some(function(i){return !SERVICES[i].chem;})){
           selectedServices=selectedServices.filter(function(i){return SERVICES[i].chem;});
           toast("Dia 22 é só para químicas. Escolhe Nevou ou Luzes.");
         }
@@ -900,7 +1017,7 @@
     else if(selectedDate==="2026-12-27") sub="Domingo aberto no fim de ano! Toca num horário livre para marcar.";
     else if(wd===0) sub="Domingo a barbearia fecha. Escolhe outro dia no calendário.";
     else if(isClosed(selectedDate) || isDayBlocked(selectedDate)) sub="Nesse dia a barbearia não abre. Escolhe outro dia no calendário.";
-    else if(isDecDay(selectedDate,22)) sub="Dia só para químicas: Nevou e Luzes, de 1 em 1 hora. Toca num horário livre para marcar.";
+    else if((isDecDay(selectedDate,22)||isDecDay(selectedDate,28))) sub="Dia só para químicas: Nevou e Luzes, de 1 em 1 hora. Toca num horário livre para marcar.";
     else if(isDecDay(selectedDate,23)) sub="Horário estendido até meia-noite. Toca num horário livre para marcar.";
     else if(isDecDay(selectedDate,24)) sub="Véspera de Natal, horário especial. Toca num horário livre para marcar.";
     else sub="Toca num horário livre para marcar. Os marcados aparecem como Reservado.";
@@ -1005,9 +1122,10 @@
   }
   function startWaitlist(time){
     setMode("waitlist");
+    toast("Lista de espera: põe teu nome e telefone aqui embaixo. Se liberar horário, o barbeiro te chama no WhatsApp.");
+    setTimeout(function(){ var f=$("formTitle"); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); },60);
     if(time) $("waitTime").value=time;
     formError("");
-    toast("Esse horário já está reservado. Entra na lista de espera!");
     $("formCard").scrollIntoView({behavior:"smooth",block:"center"});
   }
 
@@ -1031,7 +1149,7 @@
     formError("");
     if(!selectedServices.length){ formError("Primeiro escolhe o serviço lá em cima (passo 1)."); window.scrollTo({top:0,behavior:"smooth"}); return; }
     var svc={name:svcName(), price:svcPrice()};
-    if(isDecDay(selectedDate,22) && selectedServices.some(function(i){return !SERVICES[i].chem;})){ formError("Dia 22 é só para químicas: escolhe Nevou ou Luzes."); return; }
+    if((isDecDay(selectedDate,22)||isDecDay(selectedDate,28)) && selectedServices.some(function(i){return !SERVICES[i].chem;})){ formError("Esse dia é só para químicas: escolhe Nevou ou Luzes."); return; }
     var c=validateClient();
     if(c.error){ formError(c.error); return; }
 
@@ -1233,6 +1351,20 @@
     return DB.bookings.filter(function(b){ return b.status!=="cancelado" && seen.indexOf(b.id)<0; });
   }
   var editingId=null;
+  function dayOptions(sel){
+    var out="", days=[];
+    for(var pd=11;pd<=31;pd++) days.push(dateStr(2026,12,pd));
+    for(var pj=1;pj<=31;pj++) days.push(dateStr(2027,1,pj));
+    for(var i=0;i<days.length;i++){ var ds=days[i];
+      out+='<option value="'+ds+'"'+(ds===sel?" selected":"")+">"+fmtDate(ds).replace(/^./,function(c){return c.toUpperCase();})+(isPastDay(ds)?" (já passou)":isClosed(ds)?" (fechado)":"")+"</option>";
+    }
+    return out;
+  }
+  function hourOptions(sel){
+    var out="";
+    for(var m=5*60;m<=23*60+30;m+=30){ var t=pad(Math.floor(m/60))+":"+pad(m%60); out+='<option value="'+t+'"'+(t===sel?" selected":"")+">"+t+"</option>"; }
+    return out;
+  }
   function renderPanel(){
     if(!unlocked) return;
     // seletor de dia: 11 a 31/dez e 01 a 31/jan
@@ -1279,14 +1411,21 @@
     var monthPrefix=panelDate.slice(0,7);
     var monthList=DB.bookings.filter(function(b){ return b.status!=="cancelado" && b.date.slice(0,7)===monthPrefix; });
     function sumPrice(l){ return l.reduce(function(s,b){return s+(Number(b.price)||0);},0); }
+    var svcCount={}; monthList.forEach(function(b){ String(b.service||"").split(" + ").forEach(function(s){ if(s) svcCount[s]=(svcCount[s]||0)+1; }); });
+    var topSvc=Object.keys(svcCount).sort(function(a,b){return svcCount[b]-svcCount[a];})[0];
+    var payCount={}; monthList.forEach(function(b){ if(b.payment) payCount[b.payment]=(payCount[b.payment]||0)+1; });
+    var payTxt=Object.keys(payCount).map(function(k){return k+" "+payCount[k]+"x";}).join(" · ");
+    var media=monthList.length?sumPrice(monthList)/monthList.length:0;
     $("statsResumo").innerHTML=
       '<div class="stat" style="grid-column:1/-1;text-align:left"><div class="v" style="font-size:17px">Essa semana: '+weekList.length+" cliente"+(weekList.length===1?"":"s")+" · "+money(sumPrice(weekList))+'</div></div>'
-      +'<div class="stat" style="grid-column:1/-1;text-align:left"><div class="v" style="font-size:17px">Esse mês: '+monthList.length+" cliente"+(monthList.length===1?"":"s")+" · "+money(sumPrice(monthList))+'</div></div>';
+      +'<div class="stat" style="grid-column:1/-1;text-align:left"><div class="v" style="font-size:17px">Esse mês: '+monthList.length+" cliente"+(monthList.length===1?"":"s")+" · "+money(sumPrice(monthList))+'</div></div>'
+      +(topSvc?'<div class="stat" style="grid-column:1/-1;text-align:left"><div class="v" style="font-size:14px;opacity:.85">Relatório do mês: mais pedido '+esc(topSvc)+" ("+svcCount[topSvc]+"x) · média "+money(media)+" por cliente"+(payTxt?" · pagamento: "+esc(payTxt):"")+'</div></div>':"")
+      +visitasHtml();
 
     // aguardando confirmacao (todos os dias, sem clicar dia por dia)
     var pend=DB.bookings.filter(function(b){ return b.status!=="cancelado" && b.status!=="confirmado" && slotDateTime(b.date,b.time)>=new Date(); })
       .sort(function(a,b){ return slotDateTime(a.date,a.time)-slotDateTime(b.date,b.time); });
-    $("pendTitle").textContent="⏳ Aguardando confirmação ("+pend.length+")";
+    $("pendTitle").innerHTML="⏳ Aguardando confirmação ("+pend.length+') <span class="arrow">▾</span>';
     $("panelPending").innerHTML = pend.length
       ? pend.map(function(b){
           return '<div class="booking"><div class="top"><span class="time">'+esc(b.time)+'</span>'
@@ -1301,7 +1440,7 @@
       : '<p class="empty">Aqui aparecem os clientes que marcaram e ainda estão esperando tu confirmar. É só tocar em ✓ Confirmar. Por enquanto não tem ninguém esperando — tudo confirmado ✓</p>';
 
     // agendamentos / lembretes do dia
-    $("bookingsTitle").textContent="Agendamentos e lembretes — "+fmtDateShort(panelDate);
+    $("bookingsTitle").innerHTML="💈 Agendamentos e lembretes — "+fmtDateShort(panelDate)+' <span class="arrow">▾</span>';
     var novos=newBookings();
     var novoIds={}; novos.forEach(function(b){ novoIds[b.id]=true; });
     var novosHtml = novos.length
@@ -1335,7 +1474,7 @@
     }
 
     // reservar manualmente, com nome (só o painel vê)
-    $("reserveDateLbl").textContent=fmtDateShort(panelDate);
+    $("reserveDateLbl").textContent=fmtDateShort(panelDate); var rd=$("reserveDate"); if(rd){ rd.innerHTML=dayOptions(panelDate); }
     var freeSlots=slotsFor(panelDate).filter(function(t){ return t!=="ALMOCO" && !isTaken(panelDate,t) && slotDateTime(panelDate,t).getTime()>Date.now(); });
     $("reserveTime").innerHTML = freeSlots.length
       ? freeSlots.map(function(t){ return '<option value="'+t+'">'+t+"</option>"; }).join("")
@@ -1362,25 +1501,46 @@
     }else if(isClosed(panelDate)){
       blockHtml='<p class="empty">Nesse dia a barbearia está fechada.</p>'
         +'<button type="button" class="big-btn" data-openday="1">🔓 Abrir esse dia</button>'
-        +'<p class="day-sub" style="margin-top:8px">Ao abrir, os horários que já passaram ficam como Encerrado e os próximos ficam livres pros clientes marcarem.</p>';
+        +'<p class="day-sub" style="margin-top:8px">Ao abrir, esse dia passa a aceitar marcação. Horário que já passou fica como Encerrado — por exemplo, abriu às 16h, os horários da manhã já foram e os das 16h em diante ficam livres.</p>';
     }else{
       var dayBlocked=isDayBlocked(panelDate);
       blockHtml=((DB.openDays&&DB.openDays.indexOf(panelDate)>=0)?'<button type="button" class="big-btn" data-openday="0">🔒 Fechar esse dia de novo</button><p class="day-sub" style="margin:8px 0">Esse dia foi aberto por ti no painel.</p>':"")
         +'<button type="button" class="big-btn" data-blockday="'+(dayBlocked?"0":"1")+'">'
         +(dayBlocked?"✅ Liberar esse dia":"🚫 Bloquear esse dia")+"</button>"
-        +'<p class="day-sub" style="margin:12px 0 8px">Ou toca num horário pra bloquear ou liberar só ele:</p>'
+        +'<p class="day-sub" style="margin:12px 0 8px">Ou toca num horário só: <b>Livre</b> toca e bloqueia · <b>Bloqueado</b> toca e libera de novo.</p>'
         +'<div class="times">'
         +slotsFor(panelDate).map(function(t){
           if(t==="ALMOCO") return '<button type="button" class="slot lunch" disabled><span class="t">—</span><span class="st">Almoço</span></button>';
           var bk=DB.bookings.filter(function(b){return b.date===panelDate&&b.time===t&&b.status!=="cancelado";})[0];
           if(bk) return '<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Cliente</span></button>';
-          if(isBlocked(panelDate,t)) return '<button type="button" class="slot taken" data-blockslot="'+t+'"><span class="t">'+t+'</span><span class="st">Bloqueado</span></button>';
+          if(isBlocked(panelDate,t)) return '<button type="button" class="slot taken" data-blockslot="'+t+'"><span class="t">'+t+'</span><span class="st">🚫 Bloqueado<br>toca pra liberar</span></button>';
           if(slotDateTime(panelDate,t).getTime()<=Date.now()) return '<button type="button" class="slot taken" disabled><span class="t">'+t+'</span><span class="st">Encerrado</span></button>';
-          return '<button type="button" class="slot free" data-blockslot="'+t+'"><span class="t">'+t+'</span><span class="st">Livre</span></button>';
+          return '<button type="button" class="slot free" data-blockslot="'+t+'"><span class="t">'+t+'</span><span class="st">Livre<br>toca pra bloquear</span></button>';
         }).join("")
-        +"</div>";
+        +"</div>"
+        +'<h3 style="margin-top:16px">Horário desse dia</h3>'
+        +'<p class="day-sub">Serve pra um dia específico abrir mais cedo ou fechar mais tarde que o normal. Exemplo: sábado abrir 07:00 em vez de 08:30, ou fechar 22:00 em vez de 20:00. Primeiro escolhe o dia aqui:</p>'
+        +'<div class="date-row" style="margin-bottom:12px"><select id="customDate" aria-label="Dia para mudar o horário">'+dayOptions(panelDate)+'</select></div>'
+        +'<p class="day-sub">Agora escolhe: em "Abre", o primeiro horário que o cliente pode marcar; em "Fecha", o último horário. Depois toca em Salvar horário desse dia. Vale só pra esse dia, os outros continuam normais.</p>'
+        +'<div class="reserve-row"><label>Abre <select id="customOpen">'+hourOptions((DB.customHours&&DB.customHours[panelDate]||{}).open||"08:30")+'</select></label>'
+        +'<label>Fecha <select id="customClose">'+hourOptions((DB.customHours&&DB.customHours[panelDate]||{}).close||"20:00")+'</select></label></div>'
+        +'<div class="reserve-row" style="margin-top:8px"><button type="button" class="big-btn" data-customhours="1">Salvar horário desse dia</button>'
+        +((DB.customHours&&DB.customHours[panelDate])?'<button type="button" class="big-btn" data-customhours="0">Voltar ao horário normal</button>':"")
+        +'</div>'
+        +'<button type="button" class="big-btn" style="margin-top:12px" data-closeday="1">🔒 Fechar esse dia</button>'
+        +'<p class="day-sub" style="margin-top:8px">Fecha esse dia inteiro: nenhum cliente novo consegue marcar. Quem já tinha marcado continua marcado — se quiser desmarcar alguém, cancela no nome da pessoa e avisa ela.</p>';
     }
     $("panelBlock").innerHTML=blockHtml;
+    var rs=$("reserveService");
+    if(rs){ var cur=rs.value; rs.innerHTML='<option value="">Não informado</option>'+SERVICES.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+" · "+money(priceOf(s))+"</option>";}).join(""); rs.value=cur; }
+    var pl=$("priceList");
+    if(pl && document.activeElement && !pl.contains(document.activeElement)){
+      pl.innerHTML=SERVICES.map(function(s,i){
+        return '<div class="reserve-row" style="margin-bottom:8px;align-items:center;flex-wrap:nowrap;gap:8px"><div style="flex:1;min-width:110px;display:flex;flex-direction:column;gap:4px"><textarea data-name-idx="'+i+'" rows="'+Math.max(2,Math.ceil(s.name.length/22))+'" oninput="this.rows=Math.max(2,Math.ceil(this.value.length/22))" style="flex:1;min-width:110px;padding:10px 12px;font-size:15px;line-height:1.25;resize:none;border-radius:12px;border:1px solid #6b5716;background:#14120d;color:#fff;overflow:hidden">'+esc(s.name)+'</textarea><textarea data-note-idx="'+i+'" rows="'+Math.max(2,Math.ceil(((s.note||"").length)/26))+'" oninput="this.rows=Math.max(2,Math.ceil(this.value.length/26))" placeholder="Texto pequeno embaixo (opcional)" style="width:100%;padding:10px 12px;font-size:14px;border-radius:9px;border:1px dashed #4a3d14;background:transparent;color:#b8ab84;resize:none;line-height:1.25;overflow:hidden">'+esc(s.note||"")+'</textarea></div><label>R$ <input type="number" min="0" step="1" inputmode="numeric" data-price-idx="'+i+'" value="'+priceOf(s)+'" style="width:72px;padding:13px 10px;font-size:16px;border-radius:12px;border:1px solid #6b5716;background:#14120d;color:#fff;text-align:center"></label><button type="button" data-del-svc="'+i+'" title="Apagar serviço" style="width:52px;min-width:52px;flex:0 0 52px;padding:10px 0;background:transparent;border:1px solid #6b5716;color:#fff;border-radius:10px">🗑️</button></div>';
+      }).join("");
+    }
+    var nn=$("noticeNow");
+    if(nn) nn.textContent=(DB.notice&&DB.notice.text&&DB.notice.date<=todayStr()&&todayStr()<=(DB.notice.until||DB.notice.date))?("Recado no site agora: \u201C"+DB.notice.text+"\u201D (fica "+((DB.notice.until||"")>="2099"?"pra sempre, até tu apagar":"até "+fmtDateShort(DB.notice.until||DB.notice.date))+"). Pra mudar, toca em Editar, ajusta e publica de novo."):"Nenhum recado no site agora.";
 
     // lista de espera
     var wl=DB.waitlist.slice().sort(function(a,b){
@@ -1404,7 +1564,7 @@
 
   function editFormHtml(b){
     var svcOpts='<option value="">Não informado</option>'+SERVICES.map(function(s,i){
-      return '<option value="'+i+'"'+(b.service===s.name?" selected":"")+">"+esc(s.name)+" — "+money(s.price)+"</option>";
+      return '<option value="'+i+'"'+(b.service===s.name?" selected":"")+">"+esc(s.name)+" — "+money(priceOf(s))+"</option>";
     }).join("");
     if(b.service && !SERVICES.some(function(s){return s.name===b.service;}))
       svcOpts+='<option value="keep" selected>'+esc(b.service)+" — "+money(b.price||0)+" (atual)</option>";
@@ -1464,7 +1624,7 @@
         if(!b) return "Esse agendamento não existe mais.";
         b.name=name; b.phone=phone; b.payment=pay;
         if(svcVal===""){ b.service=""; b.price=0; }
-        else if(svcVal!=="keep"){ var s=SERVICES[parseInt(svcVal,10)]; b.service=s.name; b.price=s.price; }
+        else if(svcVal!=="keep"){ var s=SERVICES[parseInt(svcVal,10)]; b.service=s.name; b.price=priceOf(s); }
         return null;
       },"Agendamento editado ✓",function(){ editingId=null; renderPanel(); });
     });
@@ -1534,12 +1694,107 @@
         opening?"Sim, abrir":"Sim, fechar","Voltar","primary",function(){
       panelAction(function(fresh){
         fresh.openDays=fresh.openDays||[];
-        if(opening){ if(fresh.openDays.indexOf(panelDate)<0) fresh.openDays.push(panelDate); }
+        if(opening){ if(fresh.openDays.indexOf(panelDate)<0) fresh.openDays.push(panelDate); fresh.closedExtra=(fresh.closedExtra||[]).filter(function(x){return x!==panelDate;}); }
         else fresh.openDays=fresh.openDays.filter(function(x){return x!==panelDate;});
         return null;
       }, opening?"Dia aberto 🔓 Horários que já passaram ficam Encerrado.":"Dia fechado de novo 🔒");
       });
     });
+
+    on("[data-closeday]",function(){
+      confirmarNaPagina("Fechar "+fmtDate(panelDate)+" o dia inteiro? Cliente já marcado continua marcado.","Sim, fechar","Voltar","primary",function(){
+        panelAction(function(fresh){
+          fresh.closedExtra=fresh.closedExtra||[];
+          if(fresh.closedExtra.indexOf(panelDate)<0) fresh.closedExtra.push(panelDate);
+          fresh.openDays=(fresh.openDays||[]).filter(function(x){return x!==panelDate;});
+          return null;
+        },"Dia fechado 🔒");
+      });
+    });
+    var rdd=$("reserveDate");
+    if(rdd && !rdd._bound){ rdd._bound=true; rdd.addEventListener("change",function(){ panelDate=this.value; renderPanel(); var el=$("secReservar"); if(el) el.scrollIntoView(); }); }
+    var cd=$("customDate");
+    if(cd) cd.addEventListener("change",function(){ panelDate=this.value; renderPanel(); var el=$("secBloquear"); if(el) el.scrollIntoView(); });
+    on("[data-customhours]",function(){
+      var save=this.getAttribute("data-customhours")==="1";
+      var o=$("customOpen")?$("customOpen").value:"", c=$("customClose")?$("customClose").value:"";
+      if(save && o>=c){ toast("O horário de fechar tem que ser depois do de abrir."); return; }
+      panelAction(function(fresh){
+        fresh.customHours=fresh.customHours||{};
+        if(save) fresh.customHours[panelDate]={open:o,close:c};
+        else delete fresh.customHours[panelDate];
+        return null;
+      }, save?("Horário desse dia: "+o+" às "+c+" ✓"):"Voltou ao horário normal ✓");
+    });
+    var ps=$("priceSave");
+    if(ps && !ps._bound){ ps._bound=true;
+      ps.addEventListener("click",function(){
+        var inputs=document.querySelectorAll("[data-price-idx]"), lista=[];
+        for(var i=0;i<inputs.length;i++){
+          var idx=parseInt(inputs[i].getAttribute("data-price-idx"),10);
+          var nome=(document.querySelector('[data-name-idx="'+idx+'"]')||{}).value||"";
+          var v=parseFloat(inputs[i].value);
+          if(!nome.trim()){ toast("Tem serviço sem nome. Põe o nome ou apaga ele."); return; }
+          if(isNaN(v)||v<0){ toast("Confere os preços: tem valor inválido."); return; }
+          var old=SERVICES[idx]||{};
+          lista.push({name:nome.trim(),price:v,note:((document.querySelector('[data-note-idx="'+idx+'"]')||{}).value||"").trim(),chem:!!old.chem,badge:old.badge||""});
+        }
+        panelAction(function(fresh){ fresh.services=lista; fresh.prices={}; return null; },"Serviços salvos 💰 Site já mostra do jeito novo.");
+      });
+    }
+    var sa=$("svcAdd");
+    if(sa && !sa._bound){ sa._bound=true;
+      sa.addEventListener("click",function(){
+        var nome=($("newSvcName")||{}).value||"", v=parseFloat(($("newSvcPrice")||{}).value);
+        if(!nome.trim()){ toast("Põe o nome do serviço novo."); return; }
+        if(isNaN(v)||v<0){ toast("Põe o preço do serviço novo."); return; }
+        confirmarNaPagina("Criar o serviço \u201C"+nome.trim()+"\u201D por R$ "+v+"? Ele já aparece no site pros clientes.","Sim, criar","Voltar","primary",function(){
+          var lista=SERVICES.map(function(s){return {name:s.name,price:priceOf(s),note:s.note||"",chem:!!s.chem,badge:s.badge||""};});
+          lista.push({name:nome.trim(),price:v,note:"",chem:false,badge:""});
+          panelAction(function(fresh){ fresh.services=lista; fresh.prices={}; return null; },"Serviço criado ✂️ Já aparece no site.");
+        });
+      });
+    }
+    var dels=document.querySelectorAll("[data-del-svc]");
+    for(var di=0;di<dels.length;di++){ if(!dels[di]._bound){ dels[di]._bound=true;
+      dels[di].addEventListener("click",function(){
+        var idx=parseInt(this.getAttribute("data-del-svc"),10), nome=SERVICES[idx]?SERVICES[idx].name:"";
+        confirmarNaPagina("Apagar o serviço \u201C"+nome+"\u201D? Ele some do site. Quem já marcou continua marcado.","Sim, apagar","Voltar","danger",function(){
+          var lista=SERVICES.filter(function(s,i){return i!==idx;}).map(function(s){return {name:s.name,price:priceOf(s),note:s.note||"",chem:!!s.chem,badge:s.badge||""};});
+          panelAction(function(fresh){ fresh.services=lista; fresh.prices={}; return null; },"Serviço apagado ✓");
+        });
+      });
+    }}
+    var tpl=document.querySelectorAll("[data-template]");
+    for(var ti=0;ti<tpl.length;ti++){ if(!tpl[ti]._bound){ tpl[ti]._bound=true;
+      tpl[ti].addEventListener("click",function(ev){ ev.preventDefault(); var inp=$("noticeInput"); if(inp){ inp.value=this.getAttribute("data-template"); inp.focus(); } });
+    }}
+    var ne=$("noticeEdit");
+    if(ne && !ne._bound){ ne._bound=true;
+      ne.addEventListener("click",function(){
+        if(DB.notice&&DB.notice.text){ var inp=$("noticeInput"); if(inp){ inp.value=DB.notice.text; inp.focus(); toast("Recado atual na caixa ✏️ Ajusta e toca em Publicar."); } }
+        else toast("Não tem recado no site agora pra editar.");
+      });
+    }
+    var tt=$("taxaToggle");
+    if(tt){ tt.textContent=DB.hideTaxa?"👁️ Mostrar o aviso da taxa no site":"🙈 Esconder o aviso da taxa do site";
+      if(!tt._bound){ tt._bound=true;
+        tt.addEventListener("click",function(){
+          panelAction(function(fresh){ fresh.hideTaxa=!fresh.hideTaxa; return null; }, DB.hideTaxa?"Aviso da taxa voltou pro site ✓":"Aviso da taxa escondido ✓");
+        });
+      }
+    }
+    var nb=$("noticeBtn");
+    if(nb && !nb._bound){ nb._bound=true;
+      nb.addEventListener("click",function(){
+        var txt=($("noticeInput").value||"").trim();
+        if(!txt){ toast("Escreve o recado primeiro."); return; }
+        panelAction(function(fresh){ fresh.notice={text:txt,date:todayStr()}; return null; },"Recado publicado 📢 Some sozinho amanhã.");
+      });
+      $("noticeDel").addEventListener("click",function(){
+        panelAction(function(fresh){ fresh.notice=null; return null; },"Recado apagado ✓");
+      });
+    }
     on("[data-waitremove]",function(){
       var w=wl[parseInt(this.getAttribute("data-waitremove"),10)];
       if(!w) return;
@@ -1566,7 +1821,7 @@
       var dt=new Date(start.getTime()+d*86400000);
       var ds=dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
       if(isClosed(ds) || isDayBlocked(ds)) continue;
-      if(isDecDay(ds,22) && !chemSel) continue;
+      if((isDecDay(ds,22)||isDecDay(ds,28)) && !chemSel) continue;
       var slots=slotsFor(ds);
       for(var s=0;s<slots.length;s++){
         var t=slots[s];
@@ -1589,7 +1844,7 @@
       var tomStr=tom.getFullYear()+"-"+pad(tom.getMonth()+1)+"-"+pad(tom.getDate());
       when = nextSlotInfo.date===tomStr ? "amanhã" : DOW[weekday(nextSlotInfo.date)];
     }
-    el.innerHTML="✂️ <b>Próxima vaga: "+when+", "+dm(nextSlotInfo.date)+", "+nextSlotInfo.time+"</b> — toca pra marcar";
+    el.innerHTML="🔥 CORRE! Próxima vaga: "+when+", "+dm(nextSlotInfo.date)+" às "+nextSlotInfo.time+" ✂️<br>👉 TOCA AQUI PRA MARCAR 👈";
   }
   function renderCountdown(){
     var el=$("countdownBanner"); if(!el) return;
@@ -1605,7 +1860,7 @@
       d.setDate(d.getDate()+1);
     }
     el.style.display="";
-    el.innerHTML="🎄 <b>Faltam "+dias+(dias===1?" dia":" dias")+" pro Natal!</b> Restam <b>"+livres+" horários</b> até a véspera — garante o teu antes que lote ✂️";
+    el.innerHTML="🎄 <b>Faltam "+dias+(dias===1?" dia":" dias")+" pro Natal!</b> Restam <b>"+livres+" horários</b> até a véspera ✂️<br><span style=\"font-size:13px;opacity:.85\">🎅 A Giigante Cortes deseja um Feliz Natal para você e sua família!</span>";
   }
 
   var reviewStarsSel=5;
@@ -1658,9 +1913,8 @@
   function renderNatal(){
     var el=$("natalBanner"); if(!el) return;
     var today=todayStr();
-    if(today<="2026-12-25"){
-      el.style.display="";
-      el.innerHTML="🎅 A <b>Giigante Cortes</b> deseja um <b>Feliz Natal</b> para você e sua família! 🎄✂️";
+    if(today<="2026-12-24"){
+      el.style.display="none";
     }else if(today<="2027-01-01"){
       el.style.display="";
       el.innerHTML="🎆 A <b>Giigante Cortes</b> deseja um <b>Feliz Ano Novo</b>! Que 2027 venha com muito estilo ✂️";
@@ -1669,7 +1923,31 @@
       var pz=$("pisca"); if(pz) pz.style.display="none";
     }
   }
+  function renderNotice(){
+    var el=$("noticeBanner"); if(!el) return;
+    if(DB.services) SERVICES=DB.services.slice().sort(function(a,b){ if(!!a.chem!==!!b.chem) return a.chem?1:-1; return (b.price||0)-(a.price||0); });
+    var tb=$("taxaBanner"); if(tb) tb.style.display=DB.hideTaxa?"none":"";
+    var n=DB.notice;
+    if(n && n.text && n.date<=todayStr() && todayStr()<=(n.until||n.date)){ el.textContent="📢 Recado do barbeiro: "+n.text; el.classList.add("show"); }
+    else if(isClosed(todayStr())){ el.textContent="📢 Hoje a barbearia está fechada. Toca num dia aberto pra marcar teu horário ✂️"; el.classList.add("show"); }
+    else { el.textContent=""; el.classList.remove("show"); }
+  }
+  document.addEventListener("click",function(ev){
+    var nav=ev.target.closest?ev.target.closest(".panel-nav a"):null;
+    if(nav){
+      var target=$(nav.getAttribute("href").slice(1));
+      if(target && target.classList.contains("collapsible")){
+        var b=$(target.getAttribute("data-sec"));
+        if(b){ b.classList.remove("hidden-sec"); target.classList.remove("closed-sec"); }
+      }
+    }
+    var t=ev.target.closest?ev.target.closest("h3.collapsible"):null;
+    if(!t) return;
+    var body=$(t.getAttribute("data-sec"));
+    if(body){ body.classList.toggle("hidden-sec"); t.classList.toggle("closed-sec"); }
+  });
   function renderAll(){
+    renderNotice();
     renderServices(); renderCalendar(); renderTimes(); renderSummary(); renderMyBookings(); renderPanel(); renderNextSlot(); renderCountdown(); renderNatal(); renderReviews(); if(unlocked) renderPanelReviews();
   }
   function load(showOk,attempt){
@@ -1778,7 +2056,7 @@
     var name=$("reserveName").value.trim();
     var phone=$("reservePhone").value.trim();
     var svcIdx=$("reserveService").value;
-    var svc=svcIdx===""?null:SERVICES[parseInt(svcIdx,10)];
+    var svc=svcIdx===""?null:SERVICES[parseInt(svcIdx,10)]; if(svc) svc={name:svc.name,price:priceOf(svc)};
     var payment=$("reservePayment").value;
     if(!time){ toast("Não tem horário livre nesse dia para reservar."); return; }
     if(slotDateTime(panelDate,time).getTime()<=Date.now()){ toast("Esse horário já passou. Escolhe outro."); renderPanel(); return; }
@@ -1822,7 +2100,7 @@
     return Promise.resolve("");
   }
   try{
-    if(localStorage.getItem("gc-painel-aberto")==="1" && /[?&]painel=1/.test(location.search)){
+    if(false){ // senha pedida toda vez que abre o painel
       unlocked=true;
       $("lockBox").style.display="none";
       $("panel").style.display="";
@@ -1844,6 +2122,14 @@
     },"Valeu pela avaliação! ⭐ Ela aparece no site depois que o barbeiro aprovar.",function(){
       $("reviewName").value=""; $("reviewText").value=""; $("reviewForm").style.display="none";
     });
+  });
+  var EYE_ON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
+  $("passEye").addEventListener("click",function(){
+    var inp=$("passInput");
+    if(inp.type==="password"){ inp.type="text"; this.innerHTML=EYE_ON; }
+    else{ inp.type="password"; this.innerHTML=EYE_OFF; }
+    inp.focus();
   });
   $("lockForm").addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -1868,6 +2154,20 @@
     $("panel").style.display="none";
     $("lockBox").style.display="";
     toast("Painel trancado 🔒");
+  });
+  // compartilhar a agenda (sugestao 2 escolhida pelo Bruno 18/12/2026):
+  // abre a tela de compartilhar do celular; sem ela, copia o link
+  $("shareBtn").addEventListener("click",function(){
+    var link="https://bruninhouchoass-code.github.io/gigante-cortes/";
+    var texto="✂️ Agenda Giigante Cortes — marca teu horário online, sem precisar ligar: "+link;
+    if(navigator.share){
+      navigator.share({title:"Agenda Giigante Cortes",text:texto,url:link}).catch(function(){});
+    }else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(function(){ toast("Link copiado ✓ Cola no WhatsApp do amigo"); })
+        .catch(function(){ toast("Link da agenda: "+link); });
+    }else{
+      toast("Link da agenda: "+link);
+    }
   });
   $("pixBtn").addEventListener("click",function(){
     var key="12997442379";
@@ -1903,8 +2203,21 @@
   }catch(e){}
 
   // mostra calendário e horários na hora; agendamentos carregam em segundo plano
+  // horarios de fim de ano automaticos (pedido do Bruno 18/12/2026):
+  // dia que ja passou some da lista sozinho; depois do 01/01 some o bloco todo
+  (function(){
+    var box=$("fimAnoBox"); if(!box) return;
+    var hoje=todayStr(), visiveis=0;
+    var itens=box.querySelectorAll("li[data-ate]");
+    for(var i=0;i<itens.length;i++){
+      if(itens[i].getAttribute("data-ate")<hoje) itens[i].style.display="none";
+      else visiveis++;
+    }
+    if(!visiveis) box.style.display="none";
+  })();
   renderAll();
   load(false);
+  contarVisita();
   // sem atualização automática do banco: só carrega ao abrir a página, no
   // botão Atualizar e confere de novo na hora de agendar (pedido do Bruno
   // 14/12/2026, para não ficar gastando pedido à toa com gente entrando)
@@ -1932,7 +2245,7 @@
 <script>
 /* atualizacao automatica: se o site tiver versao nova, recarrega sozinho 1 vez */
 (function(){
-  var MINHA_VERSAO="1797390558";
+  var MINHA_VERSAO="1797627080";
   try{
     if(sessionStorage.getItem("gc-reloaded")===MINHA_VERSAO) return;
     fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
